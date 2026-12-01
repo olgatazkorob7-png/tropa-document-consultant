@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+        build: { cssTarget: ['chrome90', 'safari14', 'firefox90'] },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

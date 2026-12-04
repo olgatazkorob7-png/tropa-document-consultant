@@ -32,7 +32,7 @@ export default function App() {
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 768);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSection, setSelectedSection] = useState<string | null>(null);
   
@@ -97,7 +97,7 @@ export default function App() {
       {/* Sidebar: Knowledge Base Document Viewer */}
       <aside 
         className={`${
-          sidebarOpen ? 'w-80 md:w-96' : 'w-0'
+                    sidebarOpen ? 'fixed inset-y-0 left-0 w-[88vw] max-w-sm md:static md:w-96 md:max-w-none' : 'w-0'
         } transition-all duration-300 ease-in-out bg-white border-r border-stone-200 flex flex-col z-20 shadow-sm overflow-hidden`}
       >
         <div className="p-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between shrink-0">
@@ -185,7 +185,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+            <span className="hidden sm:inline-flex items-center px-2.5
               <Sparkles className="w-3.5 h-3.5 mr-1 text-amber-600" />
               Строго по базе знаний
             </span>

@@ -185,7 +185,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="hidden sm:inline-flex items-center px-2.5
+            <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
               <Sparkles className="w-3.5 h-3.5 mr-1 text-amber-600" />
               Строго по базе знаний
             </span>
